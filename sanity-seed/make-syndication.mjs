@@ -98,6 +98,9 @@ for (const g of GUIDES) {
   const devtoBody = body.replace(/^# .*\n/, "").trim();
 
   writeFileSync(join(OUT, `${g.slug}.devto.md`), `${frontMatter}${devtoBody}\n`, "utf8");
+  // dev.to's v2 (rich) editor takes title/tags/canonical in its own fields, so
+  // it needs the body WITHOUT front matter.
+  writeFileSync(join(OUT, `${g.slug}.devto-body.md`), `${devtoBody}\n`, "utf8");
   writeFileSync(join(OUT, `${g.slug}.hashnode.md`), `${body}\n`, "utf8");
 
   const relLeft = (devtoBody.match(/\]\((\/(?!\/)[^)]*)\)/g) || []).length;
