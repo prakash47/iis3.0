@@ -2,6 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { buildSignature, type SignatureFields } from "./signature";
+import { buildCareerQueueSignature } from "./career-queue-signature";
+
+export type SignatureBrand = "iis" | "career-queue";
+
+// One tool, two signatures. A builder cannot be passed from a server page to a client
+// component, so the page passes the brand key and the builder is looked up here.
+const BRANDS: Record<SignatureBrand, { build: (f: SignatureFields) => string; emailPlaceholder: string }> = {
+  iis: { build: buildSignature, emailPlaceholder: "you@intentioninfoservice.com" },
+  "career-queue": { build: buildCareerQueueSignature, emailPlaceholder: "you@careerqueue.in" },
+};
 
 type Status = "" | "copied" | "failed" | "missing-name" | "missing-email" | "missing-both";
 
@@ -12,7 +22,8 @@ const EMPTY: SignatureFields = { name: "", role: "", phone: "", email: "" };
 const FIELDS: {
   key: keyof SignatureFields;
   label: string;
-  placeholder: string;
+  /** Left out for email: that one comes from the brand, see BRANDS. */
+  placeholder?: string;
   autoComplete: string;
   inputMode?: "tel" | "email";
   optional?: boolean;
@@ -20,7 +31,7 @@ const FIELDS: {
   { key: "name", label: "Full name", placeholder: "Your full name", autoComplete: "name" },
   { key: "role", label: "Designation", placeholder: "Your designation", autoComplete: "organization-title", optional: true },
   { key: "phone", label: "Phone", placeholder: "+91 00000 00000", autoComplete: "tel", inputMode: "tel", optional: true },
-  { key: "email", label: "Email", placeholder: "you@intentioninfoservice.com", autoComplete: "email", inputMode: "email" },
+  { key: "email", label: "Email", autoComplete: "email", inputMode: "email" },
 ];
 
 const MESSAGES: Record<Exclude<Status, "">, string> = {
@@ -76,7 +87,8 @@ function readFields(container: HTMLElement | null): SignatureFields {
   return fields;
 }
 
-export function EmailSignatureClient() {
+export function EmailSignatureClient({ brand = "iis" }: { brand?: SignatureBrand }) {
+  const { build, emailPlaceholder } = BRANDS[brand];
   const [status, setStatus] = useState<Status>("");
   // Name and email both filled. Until then the preview is inert, so its empty mailto link is
   // not a keyboard stop. It is never inert once complete: the "failed" message asks the user
@@ -102,13 +114,13 @@ export function EmailSignatureClient() {
     }
     sigRef.current = box;
     const fields = readFields(fieldsRef.current);
-    box.innerHTML = buildSignature(fields);
+    box.innerHTML = build(fields);
     setComplete(isComplete(fields));
-  }, []);
+  }, [build]);
 
   function redraw() {
     const fields = readFields(fieldsRef.current);
-    if (sigRef.current) sigRef.current.innerHTML = buildSignature(fields);
+    if (sigRef.current) sigRef.current.innerHTML = build(fields);
     setComplete(isComplete(fields));
     setStatus("");
   }
@@ -166,7 +178,7 @@ export function EmailSignatureClient() {
               type="text"
               inputMode={f.inputMode}
               autoComplete={f.autoComplete}
-              placeholder={f.placeholder}
+              placeholder={f.placeholder ?? emailPlaceholder}
               aria-required={f.optional ? undefined : "true"}
               onChange={redraw}
               className={inputCls}

@@ -18,7 +18,8 @@ const LOGO = "https://www.intentioninfoservice.com/logo.png";
 
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ENTITIES[c]);
-const v = (s: string) => esc(s.trim());
+/** Trim, then escape for the HTML text and double-quoted attribute contexts the fields land in. */
+export const v = (s: string) => esc(s.trim());
 
 export function buildSignature(fields: SignatureFields): string {
   const name = v(fields.name), role = v(fields.role), phone = v(fields.phone), email = v(fields.email);
