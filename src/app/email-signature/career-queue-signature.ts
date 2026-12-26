@@ -11,6 +11,11 @@
  * Career Queue is a product of Intention InfoService Private Limited, not a separate company,
  * so the legal line names the company and its CIN. No street address, on purpose.
  *
+ * Two differences from signature.ts are the founder's choice (2026-12-26), so do not "sync" them:
+ * - The recruiter site comes before www, which only shows a countdown until the public launch.
+ * - There is no disclaimer paragraph. "Nothing in this email creates a binding commitment" reads
+ *   as taking back the free plan that these emails offer to employers.
+ *
  * Do NOT re-indent the template or convert it to JSX: what is here is what goes out in email.
  */
 
@@ -36,7 +41,7 @@ export function buildCareerQueueSignature(fields: SignatureFields): string {
         ${phone ? `<a href="tel:${tel}" style="${link}">${phone}</a> | ` : ""}<a href="mailto:${email}" style="${link}">${email}</a>
       </div>
       <div style="font-size:13px;line-height:18px;">
-        <a href="https://www.careerqueue.in" style="${link}">www.careerqueue.in</a> | <a href="https://www.linkedin.com/company/careerqueue/" style="${link}">LinkedIn</a>
+        <a href="https://recruit.careerqueue.in" style="${link}">recruit.careerqueue.in</a> | <a href="https://www.careerqueue.in" style="${link}">www.careerqueue.in</a> | <a href="https://www.linkedin.com/company/careerqueue/" style="${link}">LinkedIn</a>
       </div>
     </td>
   </tr>
@@ -46,8 +51,7 @@ export function buildCareerQueueSignature(fields: SignatureFields): string {
     <td style="padding-top:12px;">
       <div style="border-top:1px solid #d6dfe8;padding-top:8px;max-width:560px;${F}font-size:10px;line-height:14px;color:#8a96a6;">
         Career Queue is a product of Intention InfoService Private Limited | CIN: U74999MH2016PTC283628<br>
-        <b>Confidentiality notice:</b> This email and any attachments are intended only for the named recipient and may contain confidential or privileged information. If you have received it in error, please notify the sender immediately and delete it; any review, copying, disclosure or use of its contents is not permitted.<br>
-        <b>Disclaimer:</b> Views expressed are those of the sender unless stated to be those of Intention InfoService Private Limited. Nothing in this email creates a binding commitment unless confirmed in a signed agreement. Please scan attachments for viruses; no liability is accepted for any loss caused by this email.
+        <b>Confidentiality notice:</b> This email and any attachments are intended only for the named recipient and may contain confidential or privileged information. If you have received it in error, please notify the sender immediately and delete it; any review, copying, disclosure or use of its contents is not permitted.
       </div>
     </td>
   </tr>
